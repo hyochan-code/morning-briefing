@@ -19,18 +19,19 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT_DIR / "docs"
 
 
-def _resolve_briefing_url(daily_filename: str) -> str:
-    """Resolve GitHub Pages URL from PAGES_BASE_URL or GITHUB_REPOSITORY."""
+def _resolve_briefing_url(daily_filename: str, now_kst: datetime) -> str:
+    """Resolve GitHub Pages URL with a lightweight cache-buster for Telegram in-app browsers."""
+    version_q = f"?v={now_kst.strftime('%H%M')}"
     explicit = os.environ.get("PAGES_BASE_URL", "").strip().rstrip("/")
     if explicit:
-        return f"{explicit}/briefings/{daily_filename}"
+        return f"{explicit}/briefings/{daily_filename}{version_q}"
 
     gh_repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     if "/" in gh_repo:
         owner, repo = gh_repo.split("/", 1)
         if repo.lower() == f"{owner.lower()}.github.io":
-            return f"https://{owner}.github.io/briefings/{daily_filename}"
-        return f"https://{owner}.github.io/{repo}/briefings/{daily_filename}"
+            return f"https://{owner}.github.io/briefings/{daily_filename}{version_q}"
+        return f"https://{owner}.github.io/{repo}/briefings/{daily_filename}{version_q}"
     return ""
 
 
@@ -133,7 +134,7 @@ def main() -> int:
     print(f"  - Daily page: {daily_path}")
     print(f"  - Index page: {index_path}")
 
-    briefing_url = _resolve_briefing_url(daily_path.name)
+    briefing_url = _resolve_briefing_url(daily_path.name, now_kst)
     messages = render_telegram_digest(briefing, now_kst, briefing_url=briefing_url)
 
     if args.save_digest:
