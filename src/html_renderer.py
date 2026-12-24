@@ -248,9 +248,11 @@ def render_briefing_html(
 
     fallback_banner = ""
     if not market.get("yahoo_accessible"):
+        providers = ", ".join(market.get("providers_used") or [])
+        provider_note = f" ({_esc(providers)})" if providers else ""
         fallback_banner = (
             '<div class="notice-banner">'
-            "Yahoo Finance 접속 불가로 대체 출처 사용 · 확인되지 않은 수치는 '확인 불가'로 표기했습니다."
+            f"Yahoo Finance 접속 제한으로 대체 출처{provider_note}를 함께 사용했습니다. 확인되지 않은 수치는 '확인 불가'로 표기했습니다."
             "</div>"
         )
 
