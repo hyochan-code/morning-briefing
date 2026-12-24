@@ -47,6 +47,9 @@ jobs:
             echo "No changes in docs/ to commit."
           fi
 
+      - name: Wait for GitHub Pages deployment
+        run: sleep 45
+
       - name: Send Telegram morning digest
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
