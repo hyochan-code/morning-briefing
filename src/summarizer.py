@@ -4,7 +4,8 @@ from datetime import datetime, timedelta, timezone
 import json
 import os
 import re
-from typing import Any, Dict, List, Optional
+import time
+from typing import Any, Dict, List, Optional, Tuple
 
 from google import genai
 from google.genai import types
@@ -15,11 +16,13 @@ from collector import Article
 KST = timezone(timedelta(hours=9))
 
 DEFAULT_MODEL_CANDIDATES = [
-    "gemini-3.8-flash",
     "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.1-flash-lite",
     "gemini-3-flash-preview",
     "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
 ]
 
 CATEGORY_LABELS = {
@@ -187,13 +190,17 @@ def _extract_json(text: str) -> Dict[str, Any]:
 
 def _discover_fallback_flash_models(client: genai.Client) -> List[str]:
     discovered: List[str] = []
+    skip_tokens = ("omni", "tts", "audio", "image", "robotics", "computer-use", "live")
     try:
         for model in client.models.list():
             name = (getattr(model, "name", "") or "").replace("models/", "")
+            low = name.lower()
+            if any(tok in low for tok in skip_tokens):
+                continue
             methods = getattr(model, "supported_actions", None) or getattr(
                 model, "supported_generation_methods", []
             )
-            if "flash" in name.lower() and "gemini" in name.lower():
+            if "flash" in low and "gemini" in low:
                 if not methods or "generateContent" in methods:
                     discovered.append(name)
     except Exception:
@@ -204,7 +211,7 @@ def _discover_fallback_flash_models(client: genai.Client) -> List[str]:
 def summarize_briefing(
     market: Dict[str, Any], grouped: Dict[str, List[Article]]
 ) -> Dict[str, Any]:
-    """Call Gemini free-tier API with automatic model fallback and return parsed JSON."""
+    """Call Gemini free-tier API with automatic model fallback and 503 retry backoff."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY 환경 변수가 설정되지 않았습니다.")
@@ -227,14 +234,11 @@ def summarize_briefing(
     )
 
     last_error: Optional[Exception] = None
-    tried = set()
 
-    def _try_models(model_list: List[str]) -> Optional[Dict[str, Any]]:
+    def _try_models(model_list: List[str]) -> Tuple[Optional[Dict[str, Any]], List[str]]:
         nonlocal last_error
+        retryable_503: List[str] = []
         for model_name in model_list:
-            if model_name in tried:
-                continue
-            tried.add(model_name)
             try:
                 print(f"[summarizer] Trying Gemini model: {model_name}")
                 response = client.models.generate_content(
@@ -246,19 +250,36 @@ def summarize_briefing(
                     raise RuntimeError(f"Empty response from {model_name}")
                 data = _extract_json(response.text)
                 data["_model_used"] = model_name
-                return data
+                return data, []
             except Exception as exc:
-                print(f"[summarizer] Model {model_name} failed: {exc}")
+                msg = str(exc)
+                print(f"[summarizer] Model {model_name} failed: {msg}")
                 last_error = exc
-        return None
+                if "503" in msg or "UNAVAILABLE" in msg:
+                    retryable_503.append(model_name)
+        return None, retryable_503
 
-    result = _try_models(candidates)
+    result, retryable = _try_models(candidates)
     if result is not None:
         return result
 
-    dynamic_models = _discover_fallback_flash_models(client)
+    # Try dynamically discovered text flash models
+    dynamic_models = [
+        m for m in _discover_fallback_flash_models(client) if m not in candidates
+    ]
     if dynamic_models:
-        result = _try_models(dynamic_models[:5])
+        result, dyn_retryable = _try_models(dynamic_models[:5])
+        if result is not None:
+            return result
+        retryable.extend(dyn_retryable)
+
+    # Backoff retry up to 2 rounds if models only failed due to temporary 503 demand spikes
+    for attempt, wait_sec in enumerate((12, 25), 1):
+        if not retryable:
+            break
+        print(f"[summarizer] Temporary 503 spike on {retryable}; retrying in {wait_sec}s (attempt {attempt}/2)...")
+        time.sleep(wait_sec)
+        result, retryable = _try_models(retryable)
         if result is not None:
             return result
 

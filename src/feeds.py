@@ -24,10 +24,13 @@ class FeedSource:
 FEEDS: List[FeedSource] = [
     # 1. 거시경제 전체 (미국/글로벌 + 한국)
     FeedSource(
-        name="Yahoo Finance",
+        name="Yahoo Finance (via Google News)",
         category="macro",
         lang="en",
-        url="https://finance.yahoo.com/news/rssindex",
+        url=(
+            "https://news.google.com/rss/search?"
+            "q=site:finance.yahoo.com+when:1d&hl=en-US&gl=US&ceid=US:en"
+        ),
         max_items=14,
     ),
     FeedSource(
@@ -128,10 +131,13 @@ FEEDS: List[FeedSource] = [
         max_items=12,
     ),
     FeedSource(
-        name="CoinDesk",
+        name="CoinDesk (via Google News)",
         category="regulation_rwa",
         lang="en",
-        url="https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml",
+        url=(
+            "https://news.google.com/rss/search?"
+            "q=site:coindesk.com+when:1d&hl=en-US&gl=US&ceid=US:en"
+        ),
         max_items=12,
     ),
     FeedSource(
@@ -186,11 +192,15 @@ FEEDS: List[FeedSource] = [
     ),
     # 5. 해외 속보 · X / 커뮤니티 화제 (Grok 무료 대체 소스)
     FeedSource(
-        name="Wu Blockchain",
+        name="DL News (via Google News)",
         category="buzz",
         lang="en",
-        url="https://wublock.substack.com/feed",
-        max_items=8,
+        url=(
+            "https://news.google.com/rss/search?"
+            "q=(site:dlnews.com+OR+\"Wu+Blockchain\"+OR+site:cryptoslate.com)+when:2d"
+            "&hl=en-US&gl=US&ceid=US:en"
+        ),
+        max_items=10,
     ),
     FeedSource(
         name="Google News Global · Crypto X/Breaking Buzz",
@@ -205,17 +215,14 @@ FEEDS: List[FeedSource] = [
         max_items=10,
     ),
     FeedSource(
-        name="Reddit r/ethereum",
+        name="Google News KR · 크립토 속보/화제",
         category="buzz",
-        lang="en",
-        url="https://www.reddit.com/r/ethereum/top/.rss?t=day",
-        max_items=8,
-    ),
-    FeedSource(
-        name="Reddit r/CryptoCurrency",
-        category="buzz",
-        lang="en",
-        url="https://www.reddit.com/r/CryptoCurrency/top/.rss?t=day",
-        max_items=8,
+        lang="ko",
+        url=(
+            "https://news.google.com/rss/search?"
+            "q=(%EB%B8%94%EB%A1%9D%EB%AF%B8%EB%94%94%EC%96%B4+OR+%ED%86%A0%ED%81%B0%ED%8F%AC%EC%8A%A4%ED%8A%B8+OR+%EC%BD%94%EC%9D%B8%EB%8B%88%EC%8A%A4)+when:1d"
+            "&hl=ko&gl=KR&ceid=KR:ko"
+        ),
+        max_items=10,
     ),
 ]
