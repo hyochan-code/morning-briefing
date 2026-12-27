@@ -2,8 +2,9 @@ name: Daily Morning Briefing
 
 on:
   schedule:
-    # 매일 한국시간(KST) 오전 7:30 = UTC 22:30 (전날)
-    - cron: "30 22 * * *"
+    # 비상 백업 스케줄 (오전 7:13 KST = UTC 22:13, 정각/30분 피크 회피)
+    # cron-job.org 등 외부 정각 트리거가 이미 오늘 브리핑을 발행했다면 자동으로 건너뜁니다.
+    - cron: "13 22 * * *"
   workflow_dispatch:
 
 permissions:
@@ -33,10 +34,20 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python src/main.py --save-digest /tmp/telegram_digest.json
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            python src/main.py --hours 24 --skip-if-published-today --save-digest /tmp/telegram_digest.json
+          else
+            python src/main.py --hours 24 --save-digest /tmp/telegram_digest.json
+          fi
 
       - name: Publish HTML briefing to docs/ (GitHub Pages)
         run: |
+          if [ ! -f /tmp/telegram_digest.json ]; then
+            echo "Briefing skipped (already published today)."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/
@@ -48,7 +59,11 @@ jobs:
           fi
 
       - name: Wait for GitHub Pages deployment
-        run: sleep 45
+        run: |
+          if [ ! -f /tmp/telegram_digest.json ]; then
+            exit 0
+          fi
+          sleep 45
 
       - name: Send Telegram morning digest
         env:

@@ -84,10 +84,25 @@ def _render_macro_table_html(rows: List[Dict[str, Any]]) -> str:
     return "\n".join(trs)
 
 
+def _render_verification_meta(item: Dict[str, Any]) -> str:
+    parts: List[str] = []
+    v = (item.get("verification") or "").strip()
+    if v:
+        if "본문" in v or "교차" in v:
+            parts.append(f'<span class="badge badge-verified">✓ {_esc(v)}</span>')
+        else:
+            parts.append(f'<span class="badge badge-soft">{_esc(v)}</span>')
+    pub = (item.get("published_kst") or "").strip()
+    if pub:
+        parts.append(f'<span class="pub-time">{_esc(pub)} KST</span>')
+    return "".join(parts)
+
+
 def _render_macro_top5_html(items: List[Dict[str, Any]]) -> str:
     blocks: List[str] = []
     for idx, item in enumerate(items, 1):
         region = _esc(item.get("region") or "글로벌")
+        meta_extra = _render_verification_meta(item)
         url = _safe_url(item.get("url") or "")
         source = _esc(item.get("source") or "원문")
         link_html = (
@@ -101,6 +116,7 @@ def _render_macro_top5_html(items: List[Dict[str, Any]]) -> str:
               <div class="story-meta">
                 <span class="story-num">0{idx}</span>
                 <span class="badge">{region}</span>
+                {meta_extra}
               </div>
               <h3 class="story-headline">{_esc(item.get("headline"))}</h3>
               <p class="story-summary">{_esc(item.get("summary"))}</p>
@@ -117,7 +133,7 @@ def _render_macro_top5_html(items: List[Dict[str, Any]]) -> str:
             """
         )
     if not blocks:
-        return '<p class="empty-note">오늘 선별된 거시경제 헤드라인이 없습니다.</p>'
+        return '<p class="empty-note">최근 24시간 내 선별된 거시경제 신규 헤드라인이 없습니다.</p>'
     return "\n".join(blocks)
 
 
@@ -167,6 +183,12 @@ def _render_blockchain_items_html(items: List[Dict[str, Any]], detailed: bool = 
     for item in items:
         tag = _esc(item.get("tag") or "")
         tag_html = f'<span class="badge badge-bc">{tag}</span>' if tag else ""
+        meta_extra = _render_verification_meta(item)
+        meta_row = (
+            f'<div class="story-meta">{tag_html}{meta_extra}</div>'
+            if (tag_html or meta_extra)
+            else ""
+        )
         url = _safe_url(item.get("url") or "")
         source = _esc(item.get("source") or "원문")
         link_html = (
@@ -201,7 +223,7 @@ def _render_blockchain_items_html(items: List[Dict[str, Any]], detailed: bool = 
         blocks.append(
             f"""
             <article class="bc-card">
-              {tag_html}
+              {meta_row}
               <h4 class="bc-headline">{_esc(item.get("headline"))}</h4>
               <p class="story-summary">{_esc(item.get("summary"))}</p>
               {why_html}
@@ -212,7 +234,7 @@ def _render_blockchain_items_html(items: List[Dict[str, Any]], detailed: bool = 
             """
         )
     if not blocks:
-        return '<p class="empty-note">해당 분야에서 오늘 확인된 주요 기사가 적었습니다.</p>'
+        return '<p class="empty-note">최근 24시간 내 해당 분야에서 검증된 신규 기사가 적었습니다.</p>'
     return "\n".join(blocks)
 
 
@@ -546,7 +568,8 @@ def render_briefing_html(
     .story-meta {{
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px 8px;
       margin-bottom: 8px;
     }}
     .story-num {{
@@ -567,7 +590,30 @@ def render_briefing_html(
     .badge-bc {{
       background: var(--bc-soft);
       color: var(--bc-accent);
-      margin-bottom: 8px;
+    }}
+    .badge-verified {{
+      background: #e6f4ea;
+      color: #137333;
+    }}
+    .badge-soft {{
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }}
+    .pub-time {{
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }}
+    @media (prefers-color-scheme: dark) {{
+      :root:not([data-theme="light"]) .badge-verified {{
+        background: #1a3324;
+        color: #81c995;
+      }}
+    }}
+    :root[data-theme="dark"] .badge-verified {{
+      background: #1a3324;
+      color: #81c995;
     }}
     .story-headline, .bc-headline {{
       font-family: "Noto Serif KR", Georgia, serif;

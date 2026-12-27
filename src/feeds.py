@@ -1,11 +1,6 @@
 """News RSS/Atom feed configuration for the Morning Macro & Blockchain Briefing.
 
-Categories:
-- macro: Global & Korean macroeconomics (Fed, rates, CPI, FX, equities, trade, Korea economy)
-- bigtech_calendar: Big Tech / AI movers + today's economic calendar & earnings
-- regulation_rwa: Blockchain institutional adoption, regulation, STO, RWA, stablecoins
-- tech_dev: Blockchain engineering, protocol upgrades, L2, ZK, PQC, security (DeFi-light)
-- buzz: Crypto breaking/community buzz (Wu Blockchain, X-originated breaking news, Reddit)
+All Google News queries strictly use `when:1d` (last 24h) to keep briefings fresh.
 """
 
 from dataclasses import dataclass
@@ -113,7 +108,7 @@ FEEDS: List[FeedSource] = [
             "q=(%ED%86%A0%ED%81%B0%EC%A6%9D%EA%B6%8C+OR+STO+OR+RWA+OR+"
             "%EC%8A%A4%ED%85%8C%EC%9D%B4%EB%B8%94%EC%BD%94%EC%9D%B8+OR+"
             "%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0+%EA%B7%9C%EC%A0%9C+OR+"
-            "%EA%B8%88%EC%9C%B5%EC%9C%84+%EB%B8%94%EB%A1%9D%EC%B2%B4%EC%9D%B8)+when:2d"
+            "%EA%B8%88%EC%9C%B5%EC%9C%84+%EB%B8%94%EB%A1%9D%EC%B2%B4%EC%9D%B8)+when:1d"
             "&hl=ko&gl=KR&ceid=KR:ko"
         ),
         max_items=12,
@@ -158,7 +153,7 @@ FEEDS: List[FeedSource] = [
             "%EC%9D%B4%EB%8D%94%EB%A6%AC%EC%9B%80+%EC%97%85%EA%B7%B8%EB%A0%88%EC%9D%B4%EB%93%9C+OR+"
             "%EB%A0%88%EC%9D%B4%EC%96%B42+OR+%EC%98%81%EC%A7%80%EC%8B%9D%EC%A6%9D%EB%AA%85+OR+"
             "%EC%96%91%EC%9E%90%EB%82%B4%EC%84%B1+%EB%B8%94%EB%A1%9D%EC%B2%B4%EC%9D%B8+OR+"
-            "%EB%B8%94%EB%A1%9D%EC%B2%B4%EC%9D%B8+%EB%B3%B4%EC%95%88)+when:2d"
+            "%EB%B8%94%EB%A1%9D%EC%B2%B4%EC%9D%B8+%EB%B3%B4%EC%95%88)+when:1d"
             "&hl=ko&gl=KR&ceid=KR:ko"
         ),
         max_items=10,
@@ -192,12 +187,12 @@ FEEDS: List[FeedSource] = [
     ),
     # 5. 해외 속보 · X / 커뮤니티 화제 (Grok 무료 대체 소스)
     FeedSource(
-        name="DL News (via Google News)",
+        name="DL News & CryptoSlate (via Google News)",
         category="buzz",
         lang="en",
         url=(
             "https://news.google.com/rss/search?"
-            "q=(site:dlnews.com+OR+\"Wu+Blockchain\"+OR+site:cryptoslate.com)+when:2d"
+            "q=(site:dlnews.com+OR+\"Wu+Blockchain\"+OR+site:cryptoslate.com)+when:1d"
             "&hl=en-US&gl=US&ceid=US:en"
         ),
         max_items=10,
