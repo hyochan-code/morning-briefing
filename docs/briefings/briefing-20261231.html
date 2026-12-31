@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>모닝 브리핑 12.31</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-soft: #f3f1ec;
+      --text: #1a1a1a;
+      --text-muted: #5c5c5c;
+      --border: #dfdcd4;
+      --border-strong: #1a1a1a;
+      --accent: #1f3a5f;
+      --accent-soft: #edf2f8;
+      --bc-accent: #4c3a8a;
+      --bc-soft: #f2effb;
+      --term-bg: #f6f4ec;
+      --up: #c92a2a;
+      --down: #1864ab;
+      --flat: #6c757d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121316;
+        --surface: #1b1d22;
+        --surface-soft: #23262d;
+        --text: #eceef2;
+        --text-muted: #a1a8b5;
+        --border: #2f333d;
+        --border-strong: #d4d8e1;
+        --accent: #8ab4f8;
+        --accent-soft: #1d2738;
+        --bc-accent: #b79eff;
+        --bc-soft: #252038;
+        --term-bg: #26251f;
+        --up: #ff6b6b;
+        --down: #74c0fc;
+        --flat: #9aa0a6;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #121316;
+      --surface: #1b1d22;
+      --surface-soft: #23262d;
+      --text: #eceef2;
+      --text-muted: #a1a8b5;
+      --border: #2f333d;
+      --border-strong: #d4d8e1;
+      --accent: #8ab4f8;
+      --accent-soft: #1d2738;
+      --bc-accent: #b79eff;
+      --bc-soft: #252038;
+      --term-bg: #26251f;
+      --up: #ff6b6b;
+      --down: #74c0fc;
+      --flat: #9aa0a6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .masthead {
+      border-top: 3px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 18px 0 16px;
+      margin-bottom: 24px;
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .edition-tag {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    h1.paper-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 900;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .masthead-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .notice-banner {
+      background: var(--term-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--up);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .takeaway {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 18px 20px;
+      border-radius: 8px;
+      margin-bottom: 32px;
+    }
+    .takeaway-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .takeaway p {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.55;
+    }
+    .section {
+      margin-bottom: 40px;
+    }
+    .section-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-strong);
+      letter-spacing: -0.01em;
+    }
+    .subsection-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 24px 0 12px;
+      color: var(--bc-accent);
+    }
+    .indices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .indices-grid { grid-template-columns: 1fr; }
+    }
+    .index-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .index-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .index-price {
+      font-size: 21px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .index-change {
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .dir-up { color: var(--up); }
+    .dir-down { color: var(--down); }
+    .dir-flat { color: var(--flat); }
+
+    .market-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+    }
+    .market-table th, .market-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .market-table th {
+      background: var(--surface-soft);
+      text-align: left;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .market-table tr:last-child td { border-bottom: none; }
+    .col-num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .market-commentary {
+      background: var(--surface-soft);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .story-card, .bc-card, .mover-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .story-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin-bottom: 8px;
+    }
+    .story-num {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge-bc {
+      background: var(--bc-soft);
+      color: var(--bc-accent);
+    }
+    .badge-verified {
+      background: #e6f4ea;
+      color: #137333;
+    }
+    .badge-soft {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+    .pub-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .badge-verified {
+        background: #1a3324;
+        color: #81c995;
+      }
+    }
+    :root[data-theme="dark"] .badge-verified {
+      background: #1a3324;
+      color: #81c995;
+    }
+    .story-headline, .bc-headline {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 18.5px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+    .story-summary {
+      margin: 0 0 12px;
+      font-size: 15.2px;
+    }
+    .insight-box {
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+    .insight-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .insight-box p { margin: 0; }
+    .checkpoint-box {
+      font-size: 14px;
+      padding: 8px 12px;
+      border-left: 3px solid var(--border-strong);
+      margin-bottom: 10px;
+    }
+    .checkpoint-label {
+      font-weight: 700;
+      margin-right: 8px;
+    }
+    .term-box {
+      background: var(--term-bg);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13.8px;
+      margin-bottom: 10px;
+    }
+    .term-label {
+      font-weight: 700;
+      color: var(--bc-accent);
+      margin-right: 8px;
+    }
+    .story-footer {
+      text-align: right;
+      margin-top: 6px;
+    }
+    .source-link {
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .source-link:hover { text-decoration: underline; }
+
+    .mover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mover-name {
+      font-weight: 700;
+      font-size: 16.5px;
+    }
+    .mover-sym {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+    .mover-quote {
+      font-variant-numeric: tabular-nums;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: flex;
+      gap: 8px;
+    }
+    .mover-reason {
+      margin: 0;
+      font-size: 14.8px;
+    }
+
+    .schedule-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .schedule-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .schedule-item:last-child { border-bottom: none; }
+    .schedule-time {
+      min-width: 96px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .schedule-body p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .sources-list {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      columns: 2;
+    }
+    @media (max-width: 600px) {
+      .sources-list { columns: 1; }
+    }
+    .sources-list a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .sources-list a:hover { text-decoration: underline; }
+
+    .archive-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .archive-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .archive-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .empty-note {
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+    .disclaimer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="edition-tag">Morning Macro &amp; Blockchain Edition</span>
+        <button class="theme-btn" id="themeToggle" type="button">다크/라이트 전환</button>
+      </div>
+      <h1 class="paper-title">모닝 브리핑 12.31</h1>
+      <div class="masthead-sub">
+        <span>2026년 12월 31일 (목) 11:34 KST</span>
+        <span>·</span>
+        <span>직전 미국장 기준</span>
+      </div>
+    </header>
+
+    
+
+    <section class="takeaway">
+      <div class="takeaway-label">오늘의 한 줄</div>
+      <p>미 연준의 매파적 FOMC 의사록 공개로 증시는 하락했으나, 비트코인은 양자 내성 업그레이드 진전과 숏 포지션 청산에 힘입어 5만 달러 선을 회복했습니다.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">미국 증시 마감 &amp; 핵심 지표</h2>
+      <div class="indices-grid">
+        
+            <div class="index-card">
+              <div class="index-label">S&amp;P 500</div>
+              <div class="index-price">7,331.44</div>
+              <div class="index-change dir-down">-0.84%</div>
+            </div>
+            
+
+            <div class="index-card">
+              <div class="index-label">나스닥</div>
+              <div class="index-price">24,729.82</div>
+              <div class="index-change dir-down">-0.83%</div>
+            </div>
+            
+
+            <div class="index-card">
+              <div class="index-label">다우존스</div>
+              <div class="index-price">49,962.51</div>
+              <div class="index-change dir-down">-0.98%</div>
+            </div>
+            
+      </div>
+      <table class="market-table">
+        <thead>
+          <tr>
+            <th>지표</th>
+            <th style="text-align:right">현재 / 종가</th>
+            <th style="text-align:right">전일 대비</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td class="col-label">미 10년물 국채금리</td>
+              <td class="col-num">5.056%</td>
+              <td class="col-num dir-down">-0.008%p (-0.16%)</td>
+            </tr>
+            
+
+            <tr>
+              <td class="col-label">달러인덱스 (DXY)</td>
+              <td class="col-num">107.05</td>
+              <td class="col-num dir-up">+0.22%</td>
+            </tr>
+            
+
+            <tr>
+              <td class="col-label">원/달러 환율</td>
+              <td class="col-num">1,330.8원</td>
+              <td class="col-num dir-up">+0.02%</td>
+            </tr>
+            
+
+            <tr>
+              <td class="col-label">WTI 국제유가</td>
+              <td class="col-num">$78.49</td>
+              <td class="col-num dir-down">-0.56%</td>
+            </tr>
+            
+
+            <tr>
+              <td class="col-label">비트코인 (BTC)</td>
+              <td class="col-num">$50,837</td>
+              <td class="col-num dir-up">+5.84%</td>
+            </tr>
+            
+
+            <tr>
+              <td class="col-label">이더리움 (ETH)</td>
+              <td class="col-num">$1,643</td>
+              <td class="col-num dir-up">+6.93%</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      <p class="market-commentary">직전 뉴욕증시는 미 연준의 12월 FOMC 의사록에서 인플레이션 우려에 따른 추가 금리 인상 가능성이 확인되며 다우(-0.98%), 나스닥(-0.83%), S&amp;P500(-0.84%) 등 3대 지수가 일히 하락했습니다. 미 10년물 국채금리가 5.056% 수준을 기록하고 달러인덱스가 107.05로 강세를 보인 반면, 비트코인은 양자 보안 기술 진전과 3억 5,000만 달러 규모의 숏 포지션 청산이 맞물려 5.84% 급등한 50,837달러 선에 거래되었습니다.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">거시경제 헤드라인 Top 5 심층 해설</h2>
+      
+            <article class="story-card">
+              <div class="story-meta">
+                <span class="story-num">01</span>
+                <span class="badge">글로벌</span>
+                <span class="badge badge-verified">✓ 교차 검증</span><span class="pub-time">12/31 05:01 KST</span>
+              </div>
+              <h3 class="story-headline">미 연준 12월 의사록 공개…추가 금리 인상 및 긴축 장기화 강력 시사</h3>
+              <p class="story-summary">미 연준의 12월 FOMC 회의록에 따르면 위원 대부분이 인플레이션 둔화세 정체를 우려하며 지속적인 통화 긴축 정책이 필요하다는 입장을 밝혔습니다. 일부 위원들은 2027년까지 더 큰 폭의 금리 인상이 필요할 수 있다고 언급했습니다.</p>
+              <div class="insight-box">
+                <div class="insight-title">왜 중요한가</div>
+                <p>시장 내 기준금리 인하 기대감이 위축되고 고금리 기조 장기화 우려가 다시 수면 위로 올라오면서 투자 심리를 위축시키고 있습니다.</p>
+              </div>
+              <div class="checkpoint-box">
+                <span class="checkpoint-label">체크 포인트</span>
+                <span>향후 발표될 미국 CPI(소비자물가지수) 및 고용 지표의 추가적인 둔화 여부</span>
+              </div>
+              <div class="story-footer"><a class="source-link" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0VORjF0NlN4VGdKZ0NLY1EzQ2RKeExSYUhvUlhuRmRRUGw0N2llUGdwN0ZmRWJubkFMWFlDbUlrS2lvY0l4ZFFlSTVYakZNRWNBN1NhUG92VjFBMjQyVlpoYUJlelJndG55ZDVpTGRGSTRrZkUxU0NIX1J0QjEwY3BWaWx4OFNsa2JqdWdYMTZqMA?oc=5" target="_blank" rel="noopener noreferrer">Yahoo Finance 원문 보기 ↗</a></div>
+            </article>
+            
+
+            <article class="story-card">
+              <div class="story-meta">
+                <span class="story-num">02</span>
+                <span class="badge">한국</span>
+                <span class="badge badge-verified">✓ 교차 검증</span><span class="pub-time">12/31 10:03 KST</span>
+              </div>
+              <h3 class="story-headline">한국 2026년 소비자물가 2.7% 상승…내년 1월도 3% 안팎 고물가 지속 전망</h3>
+              <p class="story-summary">통계청에 따르면 2026년 연간 소비자물가지수는 석유류 가격 상승 영향으로 전년 대비 2.7% 올라 3년 만에 최고 상승률을 기록했습니다. 한국은행은 내년 1월에도 근원물가의 오름세가 이어지며 3% 안팎의 높은 물가 상승률이 지속될 것으로 전망했습니다.</p>
+              <div class="insight-box">
+                <div class="insight-title">왜 중요한가</div>
+                <p>고물가 부담이 장기화됨에 따라 가계의 실질 구매력이 약화되고 한국은행의 금리 정책 운용 여력이 제한될 수 있습니다.</p>
+              </div>
+              <div class="checkpoint-box">
+                <span class="checkpoint-label">체크 포인트</span>
+                <span>국제 유가 향방 및 정부의 물가 안정 조치 시행 경과</span>
+              </div>
+              <div class="story-footer"><a class="source-link" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE89VXVXQlhTN21KMXhVRXhmWkpZM2ZCMm9SR1NEbWJKbE96bG55VXJkYi1mV0FkWDNnRVNrUGZxbDVNVGwweVhsY3lhU3BoZ1NVcHVrZHlSa1E2TlHSAWBBVV95cUxOdVc4dFhGNDBBRG5HUVNWMEk5aWtZZ3FicmRaRWpCWmtWTlFyU1B3STZJa01tVldZcmxQNXBZcllEWFRVY2lXb2FoTDBSb2ctdUZwNWxWMS16eks0ZVc1SEY?oc=5" target="_blank" rel="noopener noreferrer">연합뉴스 원문 보기 ↗</a></div>
+            </article>
+            
+
+            <article class="story-card">
+              <div class="story-meta">
+                <span class="story-num">03</span>
+                <span class="badge">한국</span>
+                <span class="badge badge-verified">✓ 교차 검증</span><span class="pub-time">12/31 00:21 KST</span>
+              </div>
+              <h3 class="story-headline">SK하이닉스, AI 반도체 생산 확대를 위해 ASML 노광장비 70억 달러 규모 도입</h3>
+              <p class="story-summary">SK하이닉스가 차세대 고성능 AI 반도체 생산 능력을 증대하기 위해 네덜란드 ASML로부터 70억 달러(약 9조 원) 상당의 노광장비를 대거 구매하기로 계약했습니다.</p>
+              <div class="insight-box">
+                <div class="insight-title">왜 중요한가</div>
+                <p>글로벌 AI 반도체 수요가 계속 유지되는 가운데 메모리 반도체 공급망 강화를 위한 선제적 투자로 평가됩니다.</p>
+              </div>
+              <div class="checkpoint-box">
+                <span class="checkpoint-label">체크 포인트</span>
+                <span>장비 도입 시기 및 향후 HBM 등 차세대 메모리 생산량 증대 영향</span>
+              </div>
+              <div class="story-footer"><a class="source-link" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxPdmJDcnZ6SE9xVEtaSFZqOXNLLTV5Z0NSS0w0a2VkbTh4dXVGNGczdEJoMm5ZTDBHN2JiMW9IZ2MwRFI1S2I1WFNwbTlrWHZLSTB2UjR3YllzTXVxckxyOWlZYlp5SWFLSjBKc2pnMk5ZWXhpbW9NR2pKMm5XWHByNTU0aWIxMzhFSVJVa1Zud0VDY2Nra2hSdWI5VDh1ZkU0OEFOZUx0YkhWOHhMQU5pQ0JaT1pYempJVlFUVV9GNHhtbkVVVk1iblNHSkxQSFJlY2VCMkJ0bGl4QQ?oc=5" target="_blank" rel="noopener noreferrer">Yahoo Finance 원문 보기 ↗</a></div>
+            </article>
+            
+
+            <article class="story-card">
+              <div class="story-meta">
+                <span class="story-num">04</span>
+                <span class="badge">글로벌</span>
+                <span class="badge badge-verified">✓ 교차 검증</span><span class="pub-time">12/31 02:39 KST</span>
+              </div>
+              <h3 class="story-headline">2026년 미국 외식업체 파산 신청 790건으로 역대 최대치 기록</h3>
+              <p class="story-summary">2026년 한 해 동안 미국 외식업계의 법정관리 및 파산 신청 건수가 790건을 넘어서며 통계 집계 이래 사상 최고치를 경신했습니다. 고물가에 따른 인건비 및 재료비 상승과 소비자들의 외무 지출 축소가 주요 요인으로 분석됩니다.</p>
+              <div class="insight-box">
+                <div class="insight-title">왜 중요한가</div>
+                <p>미국 내 자영업 및 소비 지출 위축 현상이 가시화되고 있음을 보여주는 거시적 단서입니다.</p>
+              </div>
+              <div class="checkpoint-box">
+                <span class="checkpoint-label">체크 포인트</span>
+                <span>미국 실업률 변화 및 내수 소비 관련 지표 발표</span>
+              </div>
+              <div class="story-footer"><a class="source-link" href="https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html" target="_blank" rel="noopener noreferrer">CNBC Top News 원문 보기 ↗</a></div>
+            </article>
+            
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">빅테크 · AI 종목 동향</h2>
+      
+            <div class="mover-card">
+              <div class="mover-head">
+                <div>
+                  <span class="mover-name">메타</span>
+                  <span class="mover-sym">META</span>
+                </div>
+                <div class="mover-quote">
+                  <span class="mover-price">$722.07</span>
+                  <span class="mover-chg dir-down">-0.97%</span>
+                </div>
+              </div>
+              <p class="mover-reason">AI 총괄책임자 알렉산더 왕의 비공개 행사 내 부적절한 인간 비하 발언 녹음이 유출되며 논란이 일자 공식 사과했습니다. 악재 여파로 주가는 0.97% 하락 마감했습니다.</p>
+              <div class="story-footer"><a class="source-link" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPRGxvOXIxb2Rla1RLZDlwcHd6b2Y2eUtTSUZiN0pqanVQUU1tb3VaTDlwZXBfTnRUYTVmQ1RZTzhrcFFZRUhVTDFFOUFQQ3BuakFWSkZVSENLMVp1VlRDbXFVR3NJcW1pczlETGlUYlpkeDhpdkFmLTNNRkgwN3dDb2JFdmxaZTNCUU42MkFWN3FNZS0xcExzVg?oc=5" target="_blank" rel="noopener noreferrer">WSJ ↗</a></div>
+            </div>
+            
+
+            <div class="mover-card">
+              <div class="mover-head">
+                <div>
+                  <span class="mover-name">테슬라</span>
+                  <span class="mover-sym">TSLA</span>
+                </div>
+                <div class="mover-quote">
+                  <span class="mover-price">$384.24</span>
+                  <span class="mover-chg dir-down">-0.41%</span>
+                </div>
+              </div>
+              <p class="mover-reason">일론 머스크가 엔스로픽과의 장기 협력 계약을 발표했으나, 계열사 스페이스X가 챗봇 &#x27;그록&#x27; 훈련에 엔스로픽의 AI 코드를 무단 활용했다는 논란 속 주가가 0.41% 하락했습니다.</p>
+              <div class="story-footer"><a class="source-link" href="https://news.google.com/rss/articles/CBMi9gFBVV95cUxOMks4NmpJbFZZMW5td0VfQVdXNmZONlNHeG1PZm9wV3U5Y05BaE9rcnA1Rm5qcE5YMkFVazZwblAzR2JqRHo1eUwtQy0xTWNVVUhfSjBMaXJfTFZZRVI1QmxwVDcwcVplX0xtWnV6MmhvT2pRUHJsOEgybkFfYkxLZlViNEE1eHo0enJlOEFJXzZZRzZTZHJoTjBHYnpjOGo2UXFmeFVfRXpsV29HbFc2Vm10elYzUktoQ2YwQWJFckhoLTFiaFhnYm1lVktoc0pSMGZxcGw5NW16aWxZdGppek1sVkZGNU5ITDlNNy02TGU3UjdBTXc?oc=5" target="_blank" rel="noopener noreferrer">Yahoo Finance ↗</a></div>
+            </div>
+            
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">블록체인 심층 브리핑</h2>
+      <h3 class="subsection-title">1. 제도권 · 규제 · STO · RWA · 스테이블코인</h3>
+      
+            <article class="bc-card">
+              <div class="story-meta"><span class="badge badge-bc">스테이블코인</span><span class="badge badge-verified">✓ 본문 검증</span><span class="pub-time">12/31 02:21 KST</span></div>
+              <h4 class="bc-headline">뉴욕 금융당국, 연방 지니어스(GENIUS) 법안 규격에 맞춰 스테이블코인 규제 개편</h4>
+              <p class="story-summary">뉴욕주 금융감독청(NYDFS)이 내년 1월 시행되는 연방 스테이블코인 법안(GENIUS Act)에 발맞춰 관련 규정을 동기화했습니다. 이에 따라 인가받은 가상자산 기업들은 추가 개별 승인 없이 승인된 규정 범위 내 스테이블코인을 취급할 수 있게 됩니다.</p>
+              <div class="insight-box"><div class="insight-title">핵심 의미</div><p>미국 내 주 정부와 연방 정부 간 스테이블코인 제도화 표준이 일치되면서 스테이블코인의 제도권 침투가 가속화될 수 있습니다.</p></div>
+              <div class="checkpoint-box"><span class="checkpoint-label">체크 포인트</span><span>1월 연방 GENIUS 법안 본격 시행 후 스테이블코인 발행량 변화</span></div>
+              <div class="term-box"><span class="term-label">용어 풀이</span><span>GENIUS Act: 미국 연방 차원에서 달러 연동 스테이블코인의 발행 요건 및 준비금 감독 기준을 정립한 법안.</span></div>
+              <div class="story-footer"><a class="source-link" href="https://www.theblock.co/news/regulation/2026-12-30-new-york-regulator-aligns-stablecoin-rules-with-genius-act-ahead-of-january-rollout-458052" target="_blank" rel="noopener noreferrer">The Block 원문 보기 ↗</a></div>
+            </article>
+            
+
+            <article class="bc-card">
+              <div class="story-meta"><span class="badge badge-bc">규제</span><span class="badge badge-verified">✓ 본문 검증</span><span class="pub-time">12/31 04:12 KST</span></div>
+              <h4 class="bc-headline">트럼프 대통령, 전쟁 및 암살 예측 베팅 금지하는 &#x27;DEATH BETS&#x27; 법안 서명</h4>
+              <p class="story-summary">트럼프 미 대통령이 전쟁, 군사 행동, 암살, 테러 등 비인도적 사건에 대한 예측 시장 베팅 상품 상장을 금지하는 법안에 서명했습니다. 최근 쿠바 공습 전 예측 시장에서 내부자 거래 의혹이 제기된 점이 법안 통과에 영향을 미쳤습니다.</p>
+              <div class="insight-box"><div class="insight-title">핵심 의미</div><p>폴리마켓 등 탈중앙화 예측 시장 플랫폼에 대한 당국의 규제 틀이 구체화되고 있습니다.</p></div>
+              <div class="checkpoint-box"><span class="checkpoint-label">체크 포인트</span><span>미국 상품선물거래위원회(CFTC)의 예측 시장 플랫폼 대상 세부 가이드라인</span></div>
+              <div class="term-box"><span class="term-label">용어 풀이</span><span>예측 시장(Prediction Market): 특정 미래 사건의 발생 여부에 자금을 걸고 거래하는 금융 시장 형태.</span></div>
+              <div class="story-footer"><a class="source-link" href="https://www.theblock.co/news/regulation/2026-12-30-trump-signs-death-bets-act-banning-prediction-market-bets-on-war-and-assassination-458058" target="_blank" rel="noopener noreferrer">The Block 원문 보기 ↗</a></div>
+            </article>
+            
+
+            <article class="bc-card">
+              <div class="story-meta"><span class="badge badge-bc">기관</span><span class="badge badge-verified">✓ 본문 검증</span><span class="pub-time">12/30 18:00 KST</span></div>
+              <h4 class="bc-headline">2026년 암호화폐 해킹 피해액 90억 달러 돌파…역대 최대 피해 기록</h4>
+              <p class="story-summary">디파이라마 집계에 따르면 2026년 한 해 동안 암호화폐 시장 내 해킹 피해액이 총 90억 4,000만 달러(462건 이상)를 기록해 2025년 대비 3배 이상 증가했습니다. 대부분의 대형 피해는 스마트 컨트랙트 결함보다 개인키 관리 및 인프라 보안 허점에서 발생한 것으로 확인됐습니다.</p>
+              <div class="insight-box"><div class="insight-title">핵심 의미</div><p>보안 사고 급증이 기관 투자자의 시장 진입을 방해하는 가장 큰 장애물로 지목되고 있습니다.</p></div>
+              <div class="checkpoint-box"><span class="checkpoint-label">체크 포인트</span><span>거래소 및 주요 프로토콜의 양자 내성 및 서명 보안 체계 개편 추이</span></div>
+              
+              <div class="story-footer"><a class="source-link" href="https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701" target="_blank" rel="noopener noreferrer">The Block 원문 보기 ↗</a></div>
+            </article>
+            
+      <h3 class="subsection-title">2. 기술 · 개발 · 보안 이슈</h3>
+      
+            <article class="bc-card">
+              <div class="story-meta"><span class="badge badge-bc">업그레이드</span><span class="badge badge-verified">✓ 본문 검증</span><span class="pub-time">12/31 06:59 KST</span></div>
+              <h4 class="bc-headline">비탈릭 부테린 &quot;이더리움, 지갑 주소 유지하며 양자 내성 암호체계로 전환 예정&quot;</h4>
+              <p class="story-summary">비탈릭 부테린은 이더리움 사용자가 자금을 새 주소로 옮기지 않고 단 일회의 서명 서약 트랜잭션을 통해 양자 내성 암호체계로 전환할 수 있는 방안을 개발 중이라고 밝혔습니다. 테스트넷에서는 이미 관련 키 전환 기능이 서명 구현 단계에 들어섰습니다.</p>
+              <div class="insight-box"><div class="insight-title">핵심 의미</div><p>양자 컴퓨터 위협에 대응하여 기존 지갑 주소를 유지한 채 보안성을 획기적으로 향상시킬 수 있는 기술적 청사진입니다.</p></div>
+              <div class="checkpoint-box"><span class="checkpoint-label">체크 포인트</span><span>이더리움 메인넷 차세대 서명 알고리즘(leanSPHINCS) 도입 일정</span></div>
+              <div class="term-box"><span class="term-label">용어 풀이</span><span>양자 내성 암호(Post-Quantum Cryptography): 양자 컴퓨터의 연산 능력으로도 해독하기 어렵게 설계된 보안 암호화 기술.</span></div>
+              <div class="story-footer"><a class="source-link" href="https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064" target="_blank" rel="noopener noreferrer">The Block 원문 보기 ↗</a></div>
+            </article>
+            
+
+            <article class="bc-card">
+              <div class="story-meta"><span class="badge badge-bc">업그레이드</span><span class="badge badge-verified">✓ 본문 검증</span><span class="pub-time">12/31 11:14 KST</span></div>
+              <h4 class="bc-headline">비트코인, 양자 보안 개선 합의 및 숏 포지션 청산 속 5만1,000달러 일시 돌파</h4>
+              <p class="story-summary">비트코인 개발자 맷 코랄로가 양자 보안 업그레이드 제안(&#x27;웨이스톤&#x27;)에 대한 개발자 간 절충안에 도달했다고 발표했습니다. 이 호재와 함께 3억 5,000만 달러 규모의 숏 포지션이 청산되며 비트코인 가격이 51,500달러를 순간 상회했습니다.</p>
+              <div class="insight-box"><div class="insight-title">핵심 의미</div><p>양자 컴퓨팅 우려로 축적되었던 비트코인 기술적 불확실성이 일부 해소되며 강한 반등 모멘텀을 형성했습니다.</p></div>
+              <div class="checkpoint-box"><span class="checkpoint-label">체크 포인트</span><span>웨이스톤(Waystone) 업그레이드 최종 사양 결정 및 5만 달러 안착 여부</span></div>
+              <div class="term-box"><span class="term-label">용어 풀이</span><span>숏 청산(Short Liquidation): 가격 하락에 베팅한 포지션이 가격 상승으로 인해 강제 매도(매수 전환)되어 가격을 추가 상승시키는 현상.</span></div>
+              <div class="story-footer"><a class="source-link" href="https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener noreferrer">Cointelegraph 원문 보기 ↗</a></div>
+            </article>
+            
+
+            <article class="bc-card">
+              <div class="story-meta"><span class="badge badge-bc">보안</span><span class="badge badge-verified">✓ 본문 검증</span><span class="pub-time">12/31 03:25 KST</span></div>
+              <h4 class="bc-headline">탈중앙화 AI 네트워크 비텐서(TAO), 3,900만 달러 해킹 발생 후 운영 중단</h4>
+              <p class="story-summary">탈중앙화 AI 프로젝트 비텐서(Bittensor)가 써드파티 영지식 증명(ZK) 기술 허점으로 인해 3,900만 달러 상당의 TAO 토큰을 탈취당하고 블록체인 가동을 일시 중단했습니다. 공동 창업자 제이콥 스티브스는 탈취 자금 일부를 회수 중이며 피해 사용자에 대한 전액 보상을 약속했습니다.</p>
+              <div class="insight-box"><div class="insight-title">핵심 의미</div><p>AI와 블록체인이 결합된 네트워크에서도 외부 ZK 라이브러리 보안 취약점이 치명적 위협이 될 수 있음을 보여줍니다.</p></div>
+              <div class="checkpoint-box"><span class="checkpoint-label">체크 포인트</span><span>비텐서 네트워크 재개 시점 및 보상안 실행 경과</span></div>
+              <div class="term-box"><span class="term-label">용어 풀이</span><span>영지식 증명(Zero-Knowledge Proof): 자신에 관한 정보를 공개하지 않고도 그 정보가 진실임을 증명하는 암호학 기술.</span></div>
+              <div class="story-footer"><a class="source-link" href="https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener noreferrer">Cointelegraph 원문 보기 ↗</a></div>
+            </article>
+            
+
+            <article class="bc-card">
+              <div class="story-meta"><span class="badge badge-bc">보안</span><span class="badge badge-verified">✓ 교차 검증</span><span class="pub-time">12/31 01:36 KST</span></div>
+              <h4 class="bc-headline">코인베이스, 솔라나 입금 버그로 발생한 8,750만 달러 해킹 손실 공식 확인</h4>
+              <p class="story-summary">코인베이스가 크리스마스 당일에 발생한 8,750만 달러 규모 보안 사고 조사 보고서를 발표했습니다. 자체 솔라나 입금 소프트웨어 내부 코드 버그를 노린 공격이었으며, 고객 자산 손실은 전혀 없다고 확인했습니다.</p>
+              <div class="insight-box"><div class="insight-title">핵심 의미</div><p>글로벌 대형 거래소조차 특정 메인넷 연동 입출금 인프라의 소프트웨어 버그에서 자유롭지 못함을 시사합니다.</p></div>
+              <div class="checkpoint-box"><span class="checkpoint-label">체크 포인트</span><span>코인베이스 입출금 시스템 보안 검증 보완책 발표</span></div>
+              
+              <div class="story-footer"><a class="source-link" href="https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug" target="_blank" rel="noopener noreferrer">Decrypt 원문 보기 ↗</a></div>
+            </article>
+            
+      <h3 class="subsection-title">3. 해외 속보 · 커뮤니티(X발) 화제</h3>
+      
+            <article class="bc-card">
+              <div class="story-meta"><span class="badge badge-verified">✓ 본문 검증</span><span class="pub-time">12/30 23:45 KST</span></div>
+              <h4 class="bc-headline">코인베이스 이사, 사토시 나카모토의 비트코인 보유량 111만 7,000개 추적 원장 공개</h4>
+              <p class="story-summary">코인베이스 컨텐츠 이사 코너 그로건이 사토시 나카모토가 소유한 것으로 추정되는 1,116,702개의 BTC 원장 데이터를 오픈소스로 공개했습니다. 이는 기존 공개 추적 시스템 집계보다 약 10억 달러(2만 BTC) 이상 많은 규모입니다.</p>
+              
+              
+              
+              <div class="story-footer"><a class="source-link" href="https://www.theblock.co/news/ecosystems/2026-12-30-satoshis-estimated-bitcoin-fortune-exceeds-public-trackers-by-1-billion-coinbase-director-says-458033" target="_blank" rel="noopener noreferrer">The Block 원문 보기 ↗</a></div>
+            </article>
+            
+
+            <article class="bc-card">
+              <div class="story-meta"><span class="badge badge-verified">✓ 교차 검증</span><span class="pub-time">12/30 21:42 KST</span></div>
+              <h4 class="bc-headline">바이낸스, 2026년 주식·금 무기한 선물 거래량 3조 달러 돌파 발표</h4>
+              <p class="story-summary">바이낸스 공동 CEO(이허, 리처드 텡)가 연말 서한을 통해 2026년 한 해 동안 바이낸스 내 주식 및 금 파생상품 거래량이 3조 달러를 넘었다고 밝혔습니다. 전통 자산의 파생상품 토큰화 거래가 급성장했음을 입증하는 수치입니다.</p>
+              
+              
+              <div class="term-box"><span class="term-label">용어 풀이</span><span>무기한 선물(Perpetual Futures): 만기일이 없이 계속 포지션을 유지할 수 있는 가상자산 특화 파생상품.</span></div>
+              <div class="story-footer"><a class="source-link" href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE4xZTgydTdSeGpTQ3hBZXlWdzFrQmxUUzM2MGxleDlYQ1lENFlMcjdKLVBHVWpMZnlLTERiaXEyelA4SlN0Q3ZwR3doSFM3bWx0aEtZcFNwR3BFdVJYZ2UyWHNLQQ?oc=5" target="_blank" rel="noopener noreferrer">X 원문 보기 ↗</a></div>
+            </article>
+            
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">오늘 주목할 일정</h2>
+      <ul class="schedule-list">
+            <li class="schedule-item">
+              <div class="schedule-time">2027년 1월 4일 예정</div>
+              <div class="schedule-body">
+                <strong>Lido DAO 양자 내성 검증자 키 업그레이드 투표</strong>
+                <p>최대 이더리움 예치 프로토콜 Lido의 양자 보안 도입 방향을 결정짓는 주요 투표입니다.</p>
+              </div>
+            </li>
+            </ul>
+    </section>
+
+    
+        <section class="section archive-section">
+          <h2 class="section-title">지난 브리핑 아카이브</h2>
+          <div class="archive-list"><a class="archive-pill" href="briefing-20261231.html">2026.12.31</a><a class="archive-pill" href="briefing-20261230.html">2026.12.30</a><a class="archive-pill" href="briefing-20261229.html">2026.12.29</a><a class="archive-pill" href="briefing-20261228.html">2026.12.28</a><a class="archive-pill" href="briefing-20261227.html">2026.12.27</a><a class="archive-pill" href="briefing-20261226.html">2026.12.26</a><a class="archive-pill" href="briefing-20261225.html">2026.12.25</a><a class="archive-pill" href="briefing-20261224.html">2026.12.24</a></div>
+        </section>
+        
+
+    <section class="section">
+      <h2 class="section-title">출처 목록</h2>
+      <ul class="sources-list">
+        <li><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0VORjF0NlN4VGdKZ0NLY1EzQ2RKeExSYUhvUlhuRmRRUGw0N2llUGdwN0ZmRWJubkFMWFlDbUlrS2lvY0l4ZFFlSTVYakZNRWNBN1NhUG92VjFBMjQyVlpoYUJlelJndG55ZDVpTGRGSTRrZkUxU0NIX1J0QjEwY3BWaWx4OFNsa2JqdWdYMTZqMA?oc=5" target="_blank" rel="noopener noreferrer">Yahoo Finance</a></li><li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE89VXVXQlhTN21KMXhVRXhmWkpZM2ZCMm9SR1NEbWJKbE96bG55VXJkYi1mV0FkWDNnRVNrUGZxbDVNVGwweVhsY3lhU3BoZ1NVcHVrZHlSa1E2TlHSAWBBVV95cUxOdVc4dFhGNDBBRG5HUVNWMEk5aWtZZ3FicmRaRWpCWmtWTlFyU1B3STZJa01tVldZcmxQNXBZcllEWFRVY2lXb2FoTDBSb2ctdUZwNWxWMS16eks0ZVc1SEY?oc=5" target="_blank" rel="noopener noreferrer">연합뉴스</a></li><li><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxPdmJDcnZ6SE9xVEtaSFZqOXNLLTV5Z0NSS0w0a2VkbTh4dXVGNGczdEJoMm5ZTDBHN2JiMW9IZ2MwRFI1S2I1WFNwbTlrWHZLSTB2UjR3YllzTXVxckxyOWlZYlp5SWFLSjBKc2pnMk5ZWXhpbW9NR2pKMm5XWHByNTU0aWIxMzhFSVJVa1Zud0VDY2Nra2hSdWI5VDh1ZkU0OEFOZUx0YkhWOHhMQU5pQ0JaT1pYempJVlFUVV9GNHhtbkVVVk1iblNHSkxQSFJlY2VCMkJ0bGl4QQ?oc=5" target="_blank" rel="noopener noreferrer">Yahoo Finance</a></li><li><a href="https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html" target="_blank" rel="noopener noreferrer">CNBC Top News</a></li><li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPRGxvOXIxb2Rla1RLZDlwcHd6b2Y2eUtTSUZiN0pqanVQUU1tb3VaTDlwZXBfTnRUYTVmQ1RZTzhrcFFZRUhVTDFFOUFQQ3BuakFWSkZVSENLMVp1VlRDbXFVR3NJcW1pczlETGlUYlpkeDhpdkFmLTNNRkgwN3dDb2JFdmxaZTNCUU42MkFWN3FNZS0xcExzVg?oc=5" target="_blank" rel="noopener noreferrer">WSJ</a></li><li><a href="https://news.google.com/rss/articles/CBMi9gFBVV95cUxOMks4NmpJbFZZMW5td0VfQVdXNmZONlNHeG1PZm9wV3U5Y05BaE9rcnA1Rm5qcE5YMkFVazZwblAzR2JqRHo1eUwtQy0xTWNVVUhfSjBMaXJfTFZZRVI1QmxwVDcwcVplX0xtWnV6MmhvT2pRUHJsOEgybkFfYkxLZlViNEE1eHo0enJlOEFJXzZZRzZTZHJoTjBHYnpjOGo2UXFmeFVfRXpsV29HbFc2Vm10elYzUktoQ2YwQWJFckhoLTFiaFhnYm1lVktoc0pSMGZxcGw5NW16aWxZdGppek1sVkZGNU5ITDlNNy02TGU3UjdBTXc?oc=5" target="_blank" rel="noopener noreferrer">Yahoo Finance</a></li><li><a href="https://www.theblock.co/news/regulation/2026-12-30-new-york-regulator-aligns-stablecoin-rules-with-genius-act-ahead-of-january-rollout-458052" target="_blank" rel="noopener noreferrer">The Block</a></li><li><a href="https://www.theblock.co/news/regulation/2026-12-30-trump-signs-death-bets-act-banning-prediction-market-bets-on-war-and-assassination-458058" target="_blank" rel="noopener noreferrer">The Block</a></li><li><a href="https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701" target="_blank" rel="noopener noreferrer">The Block</a></li><li><a href="https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064" target="_blank" rel="noopener noreferrer">The Block</a></li><li><a href="https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener noreferrer">Cointelegraph</a></li><li><a href="https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&amp;utm_medium=rss&amp;utm_campaign=rss_partner_inbound" target="_blank" rel="noopener noreferrer">Cointelegraph</a></li><li><a href="https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug" target="_blank" rel="noopener noreferrer">Decrypt</a></li><li><a href="https://www.theblock.co/news/ecosystems/2026-12-30-satoshis-estimated-bitcoin-fortune-exceeds-public-trackers-by-1-billion-coinbase-director-says-458033" target="_blank" rel="noopener noreferrer">The Block</a></li><li><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTE4xZTgydTdSeGpTQ3hBZXlWdzFrQmxUUzM2MGxleDlYQ1lENFlMcjdKLVBHVWpMZnlLTERiaXEyelA4SlN0Q3ZwR3doSFM3bWx0aEtZcFNwR3BFdVJYZ2UyWHNLQQ?oc=5" target="_blank" rel="noopener noreferrer">X</a></li>
+      </ul>
+      <div class="disclaimer">
+        본 브리핑은 투자 권유가 아니며 정보 제공 목적입니다. 시장 수치는 직전 거래일 Yahoo Finance 데이터 기준이며, 확인되지 않은 항목은 '확인 불가'로 표기했습니다.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("briefing-theme");
+      if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark" ||
+          (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const next = isDark ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("briefing-theme", next);
+      });
+    })();
+  </script>
+</body>
+</html>
